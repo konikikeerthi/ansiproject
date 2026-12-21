@@ -1,0 +1,19 @@
+---
+- name: Playbook to open a port in the firewall
+  hosts: all
+  become: true
+  remote_user: ansible
+  gather_facts: false
+  #vars:
+  # http_port: 7272
+
+  tasks:
+    - name: Task to add port {{ http_port }}
+      vars:
+        http_port: 7575
+      ansible.posix.firewalld:
+        port: "{{ http_port }}/tcp"
+        permanent: true
+        immediate: true
+        state: enabled
+...
