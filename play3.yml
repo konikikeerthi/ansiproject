@@ -1,6 +1,6 @@
 ---
 - name: saving the output of a command to a variable and printing it
-  hosts: localhost
+  hosts: all
   gather_facts: false
   become: true
 
