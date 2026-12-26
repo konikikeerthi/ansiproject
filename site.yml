@@ -1,6 +1,6 @@
 ---
 - name: lvm install
-  hosts: sindhu
+  hosts: santosh
   become: true
 
   roles:
