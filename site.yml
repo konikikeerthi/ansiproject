@@ -1,0 +1,7 @@
+---
+- name: keerthi
+  hosts: santosh
+  become: true
+
+  roles:
+  - nginx
