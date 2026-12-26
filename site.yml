@@ -4,4 +4,4 @@
   become: true
 
   roles:
-  - lvm_management
+  - service_management
