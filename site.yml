@@ -1,5 +1,5 @@
 ---
-- name: lvm install
+- name: service manage
   hosts: santosh
   become: true
 
