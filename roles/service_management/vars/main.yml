@@ -3,7 +3,7 @@
 # vars file for roles/service_management
 
 service_name: nginx
-firewall_service_name: nginx
+firewall_service_name: http
 service_state: started
 service_enabled: true
 firewall_enabled: true
