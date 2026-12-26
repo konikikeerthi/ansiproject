@@ -1,7 +1,7 @@
 ---
-- name: keerthi
-  hosts: santosh
+- name: lvm install
+  hosts: sindhu
   become: true
 
   roles:
-  - user_management
+  - lvm_management
