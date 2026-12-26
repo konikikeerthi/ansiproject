@@ -4,4 +4,4 @@
   become: true
 
   roles:
-  - service_management
+  - user_management
