@@ -1,4 +1,4 @@
----
+---
 - name: Shutdown managed nodes
   hosts: sindhu
   become: true
