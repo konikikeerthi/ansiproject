@@ -1,0 +1,10 @@
+---
+- name: Reboot managed servers
+  hosts: hemalatha
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Reboot the servers
+      ansible.builtin.reboot:
+        reboot_timeout: 60
