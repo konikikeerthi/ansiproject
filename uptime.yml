@@ -1,7 +1,6 @@
 ---
 - name: demo of local variables
   hosts: localhost
-  become: true
   gather_facts: false
   tasks:
   - name: systemuptime
