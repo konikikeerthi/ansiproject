@@ -1,0 +1,16 @@
+---
+- name: Demonstrate pip module
+  hosts: localhost
+  become: true
+
+  tasks:
+   - name: Install requests python package
+     ansible.builtin.pip:
+      name:
+       - requests
+       - boto3
+       - botocore
+       - flask
+      
+...
+

@@ -1,0 +1,15 @@
+---
+- name: Install package and start the service using include_vars and include_tasks
+  hosts: localhost
+  become: true
+  tasks: 
+   - name: Include variables
+     include_vars: vars/inclvar.yml
+   - name: Include Task to install the package
+     include_tasks: tasks/install_package.yml
+   - name: print it 
+     debug:
+      var: out
+   - name: Include task to start the service
+     include_tasks: tasks/start_service.yml
+...           

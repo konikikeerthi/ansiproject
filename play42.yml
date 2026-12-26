@@ -1,0 +1,20 @@
+--- 
+- name: play to create mount dvd
+  hosts: localhost
+  become: true
+  tasks:
+    - name: mount dvd using mount module
+      mount:
+       src: /dev/sr0
+       path: /mnt
+       opts: ro
+       fstype: iso9660
+       state: present
+    - name: verify the mounts
+      command: 
+       cmd: "df -h"
+      register: out
+    - name: print the output
+      debug:
+       msg: "{{ out.stdout_lines }}" 
+...            

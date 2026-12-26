@@ -1,0 +1,21 @@
+---
+- name: play to copy a file i the remote server with the some content 
+  hosts: servers
+  gather_facts: false
+  become: true
+  remote_user: ansible
+  become_user: root
+  tasks:
+  - name: Create backups directory
+    file:
+      path: /etc/backups
+      state: directory
+
+  - name: Create a file with content 
+    copy:
+      src: /etc/ansible/hosts
+      dest: /etc/backups/hosts
+      remote_src: yes
+      backup: yes
+
+...

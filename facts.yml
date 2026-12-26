@@ -1,0 +1,16 @@
+---
+- name: system_facts
+  hosts: localhost
+  gather_facts: true
+
+  tasks:
+  - name: Display hostname
+    ansible.builtin.debug:
+     msg: 
+      - "hostname: {{ansible_facts.hostname}}"
+      - "os is: {{ansible_facts.distribution}}"
+      - "cpu count is: {{ansible_facts.processor_vcpus}}"
+      - "fqdn: {{ansible_facts.fqdn}}"
+      - "mounts: {{ansible_facts.mounts}}"
+      - "devices: {{ansible_facts.devices}}"
+      

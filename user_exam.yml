@@ -1,0 +1,29 @@
+---
+- name: user and group management
+  hosts: localhost
+  become: true
+  gather_facts: false
+
+  tasks:
+   - name: Task1 - create group
+     ansible.builtin.group:
+      name: developers
+      state: present
+   - name: Task2 - create another group
+     ansible.builtin.group:
+      name: dozers
+      state: present 
+   - name:  Task3 - create user and add above group as supplementary group
+     ansible.builtin.user:
+      name: aiadm  
+      groups:
+       - developers
+       - dozers
+      state: present
+      shell: /bin/bash
+      append: yes
+      password: $6$udbnxncd$B.Q0yTMp.SayDAwYizHDJ7YjvqS.uQel7.DBTpniq3Cj0D0wQZsWqDSNp/AkReO0UMD0FXRyPWfQs.twu7yZE0
+...
+
+
+

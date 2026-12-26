@@ -1,0 +1,36 @@
+--- 
+#Demonstrate assert module 
+#used to validate conditions in an ansible playboook 
+#It checks whether specified conditions are true 
+#TRUE: The task suceeds, and the playbook continues.
+#FALSE: The task fails, and execution normally stops for that host.
+#You can define custom success and failure messages  
+#You can validate variables,operating system, memory, disk space and other pre-requisites. 
+#Basic syntax of assert module: 
+# - name: validate 
+#   ansible.builtin.assert: 
+#    that: 
+#     - condition1
+#     - condition2  
+#     fail_msg: "validation failed" 
+#      success_msg: "validation successful"
+- name: play to demonstrate assert module 
+  hosts: localhost
+  gather_facts: false 
+  vars:
+   environ: prod 
+   server_count: 5
+
+  tasks: 
+   - name: validate condition 
+     ansible.builtin.assert: 
+      that: 
+       - environ == "prod" 
+       - server_count > 5
+      success_msg: "All Deployment requirements passed"
+      fail_msg: "Deployment requirements failed" 
+
+   - name: Continue Deployment 
+     ansible.builtin.debug: 
+      msg: "Deployment started"
+...

@@ -1,0 +1,16 @@
+---
+- name: demo of local variables
+  hosts: localhost
+  become: true
+  gather_facts: false
+  tasks:
+  - name: systemuptime
+    command:
+      cmd: uptime
+    register: myvar
+  - name: task2
+    debug:
+     msg:
+      - "{{myvar}}"
+
+...      

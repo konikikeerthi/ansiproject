@@ -1,0 +1,20 @@
+--- 
+- name: checking whether the service httpd is running or not 
+  hosts: localhost
+  become: true 
+  gather_facts: true
+  tasks:
+   - name: validate condition
+     ansible.builtin.command: 
+      cmd: systemctl is-active httpd 
+     changed_when: false 
+     failed_when: false
+     register: out 
+   - name: print the  status output 
+     ansible.builtin.assert: 
+      that: 
+       - out.rc == 0
+       - out.stdout == 'active'
+      success_msg: "httpd service is running" 
+      fail_msg: "httpd service is not running"   
+...      

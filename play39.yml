@@ -1,0 +1,24 @@
+---
+- name: Demonstrate ansible tags 
+  hosts: localhost 
+  become: true 
+  tasks: 
+  - name: Task1
+    debug:
+     msg: "Task1 - Red planet" 
+    tags: mars 
+  - name: Task2
+    debug:
+     msg: "Task2 - Venus planet" 
+    tags: mist 
+  - name: Task3
+    debug:
+     msg: "Task3 - Jupiter planet" 
+    tags: mosaic 
+  - name: Task4
+    debug:
+     msg: "Task4 - Earth planet" 
+    tags: 
+     - blue 
+     - green
+...           

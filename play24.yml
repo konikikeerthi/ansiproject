@@ -1,0 +1,19 @@
+---
+- name: play to demonstrate synchronize
+  hosts: 192.168.1.42
+  become: true
+  tasks:
+   - name: Install rsync if its not there
+     yum: 
+      name: rsync
+      state: installed
+   - name: create a directory if it is not there.
+     ansible.builtin.file:
+      path: /sync/
+      state: directory
+      mode: "0755"  
+   -  name: Demonstrate synchronize module
+      synchronize:
+       src: /home/ansible/playbooks/ 
+       dest: /sync
+...   

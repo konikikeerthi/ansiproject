@@ -1,0 +1,13 @@
+---
+- name: play demonstrating jinja2 template 
+  remote_user: ansible 
+  hosts: all 
+  vars: 
+   cname: Bangalore
+  become: true
+  tasks:
+   - name: Install httpd package 
+     yum:: 
+      name: httpd 
+      state: latest 
+   - name: copy the index.html that is generated 

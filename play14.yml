@@ -1,0 +1,11 @@
+---
+- name: play to demonstrate unarchive
+  hosts: [192.168.35, 192.168.1.42]
+  become: true
+  tasks:
+   - name: Task to unarchive
+     unarchive:
+      src: /tmp/etc_archive.tar.gz
+      dest: /var/tmp
+      remote_src: yes
+...      

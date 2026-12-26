@@ -1,0 +1,88 @@
+---
+- name: Install NFS on server side
+  hosts: localhost
+  become: true
+  gather_facts: false
+
+  vars_files:
+    - vars/nfs.yml
+
+  vars:
+    pack: nfs-utils
+    service1: nfs
+    service2: mountd
+    service3: rpc-bind
+
+  tasks:
+
+    - name: Install NFS on server side
+      ansible.builtin.dnf:
+        name: "{{ pack }}"
+        state: present
+
+    - name: Create export directory
+      ansible.builtin.file:
+        path: "{{ exported_dir }}"
+        state: directory
+        mode: "0777"
+
+    - name: Give entry in exports file
+      ansible.builtin.lineinfile:
+        path: /etc/exports
+        line: "{{ exported_dir }} {{ nfs_client }}(rw,sync,root_squash)"
+        create: true
+        state: present
+
+    - name: Start and enable NFS service
+      ansible.builtin.systemd_service:
+        name: nfs-server
+        state: started
+        enabled: true
+
+    - name: Export the directory
+      ansible.builtin.command: exportfs -rav
+      changed_when: false
+
+    - name: Add NFS services in firewall
+      ansible.posix.firewalld:
+        service: "{{ item }}"
+        permanent: true
+        state: enabled
+        immediate: true
+      loop:
+        - "{{ service1 }}"
+        - "{{ service2 }}"
+        - "{{ service3 }}"
+
+
+- name: Install NFS on client side
+  hosts: 192.168.1.42
+  become: true
+  gather_facts: false
+
+  vars_files:
+    - vars/nfs.yml
+
+  vars:
+    pack: nfs-utils
+
+  tasks:
+
+    - name: Install package on client side
+      ansible.builtin.dnf:
+        name: "{{ pack }}"
+        state: present
+
+    - name: Create mount directory
+      ansible.builtin.file:
+        path: "{{ mount_point }}"
+        state: directory
+        mode: "0755"
+
+    - name: Mount NFS shared directory
+      ansible.builtin.mount:
+        src: "{{ nfs_server }}:{{ exported_dir }}"
+        path: "{{ mount_point }}"
+        fstype: nfs
+        opts: defaults,_netdev
+        state: mounted

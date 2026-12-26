@@ -1,0 +1,21 @@
+---
+- name: Creating an ansible3 user
+  hosts: localhost
+  become: true
+  gather_facts: false
+
+  vars:
+    username: ansible3
+
+  vars_files:
+    - vars/password1.yml
+
+  tasks:
+    - name: Create a Linux user
+      ansible.builtin.user:
+        name: "{{ username }}"
+        state: present
+        shell: /bin/bash
+        password: "{{password | password_hash('sha512')}}"
+        update_password: on_create
+...

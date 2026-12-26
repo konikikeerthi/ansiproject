@@ -1,0 +1,11 @@
+---
+- name: demo of include variables
+  hosts: localhost
+  gather_facts: false
+  tasks:
+  - name: load variables
+    ansible.builtin.include_vars:
+      file: vars/variables.yml
+  - name: Display name
+    ansible.builtin.debug:
+      msg: "username: {{username}}"

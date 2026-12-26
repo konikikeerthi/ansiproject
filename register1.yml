@@ -1,0 +1,15 @@
+---
+- name: demo of local variables
+  hosts: localhost
+  become: true
+  gather_facts: false
+  tasks:
+  - name: task1
+    command:
+      cmd: /usr/sbin/vgs
+    register: myvar
+  - name: task2
+    debug:
+     var: myvar
+
+...      

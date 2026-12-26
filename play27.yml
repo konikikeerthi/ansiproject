@@ -1,0 +1,16 @@
+---
+- name: demonstrate stat module
+  hosts: localhost
+  become: true
+  vars:
+   fname: /etc/passwd1
+
+  tasks:
+  - name: work with stat module
+    stat:
+     path: "{{ fname }}"
+    register: out
+  - name: print the stat output
+    debug: 
+     msg: "File {{ fname }} Exist" 
+    when   

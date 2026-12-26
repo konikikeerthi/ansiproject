@@ -1,0 +1,17 @@
+---
+- name: demo of local variables
+  hosts: localhost
+  become: true
+  gather_facts: false
+  tasks:
+  - name: task1
+    file:
+      path: /opt/newfile.txt
+      state: touch
+    register: myvar
+  - name: task2
+    debug:
+     msg:
+      - "{{myvar}}"
+
+...      

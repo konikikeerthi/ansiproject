@@ -1,0 +1,11 @@
+---
+- name : Demonstrate group variables
+  hosts: [ sindhu, santhosh, hemalatha, naveen  ]
+  become: true
+  gather_facts: false
+  tasks:
+    - name: print variables
+      ansible.builtin.debug:
+        msg: 
+          - "username is uname: {{ uname }} "
+...

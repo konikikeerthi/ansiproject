@@ -1,0 +1,11 @@
+---
+- name: play to fail the task
+  hosts: localhost
+  tasks:
+   - name: fail task
+     fail:
+      msg: "I failed" 
+     ignore_errors: true 
+   - name: print the message
+     debug:
+      msg: "Hi there"

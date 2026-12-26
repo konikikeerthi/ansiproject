@@ -1,0 +1,28 @@
+---
+- name: play to demonstrate debug 
+  hosts: localhost
+  become: true
+  tasks: 
+  - name: debug module
+    debug:
+     msg: "did you changed ??" 
+    changed_when: true 
+    notify: one_more
+  - name: debug module
+    debug: 
+     msg: " Not sure if I am changed ??" 
+    changed_when: true
+    notify: print_me 
+  - name: debug module - again
+    debug: 
+     msg: " once gain ??" 
+    changed_when: true
+    notify: print_me
+  handlers:
+   - name: print_me
+     debug: 
+      msg: "I am in handler"
+   - name: one_more
+     debug:
+      msg: "Yes... I am in handler" 
+...         

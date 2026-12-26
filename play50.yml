@@ -1,0 +1,21 @@
+--- 
+- name: Demonstrate assert module 
+  hosts: localhost 
+  become: true 
+  gather_facts: true
+  tasks: 
+   - name: validate condition 
+     ansible.builtin.assert: 
+      that: 
+       - ansible_facts['os_family'] == "RedHat" 
+       - ansible_facts['distribution_major_version'] == "9" 
+       - ansible_facts['architecture'] == "x86_64" 
+       - ansible_facts['memtotal_mb'] >= 2048 
+       - ansible_facts['processor_vcpus'] == 2
+      success_msg: "Validation is success go for package installation" 
+      fail_msg: "Validation is failed stop package installation" 
+   - name: Package installation 
+     ansible.builtin.dnf: 
+      name: httpd 
+      state: present  
+...      
