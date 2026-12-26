@@ -1,0 +1,10 @@
+---
+- name: Shutdown managed nodes
+  hosts: sindhu
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Shutdown the servers
+      ansible.builtin.command:
+        cmd: shutdown -h now

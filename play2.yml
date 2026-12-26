@@ -1,6 +1,6 @@
 ---
 - name : Demonstrate group variables
-  hosts: [ sindhu, santhosh, hemalatha, naveen  ]
+  hosts: santosh
   become: true
   gather_facts: false
   tasks:
